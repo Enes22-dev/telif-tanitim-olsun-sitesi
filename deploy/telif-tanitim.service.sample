@@ -1,0 +1,28 @@
+# /etc/systemd/system/telif-tanitim.service
+# Runs the Next.js production server. Adjust User, paths and Environment.
+#   sudo systemctl daemon-reload && sudo systemctl enable --now telif-tanitim
+
+[Unit]
+Description=(Telif)-Tanıtım-Olsun-Sitesi website
+After=network.target postgresql.service
+Wants=postgresql.service
+
+[Service]
+Type=simple
+User=telif-tanitim
+WorkingDirectory=/srv/telif-tanitim
+# Secrets live here, root-owned, chmod 600 — never in the repo.
+# Set UPLOADS_DIR=/srv/telif-tanitim/uploads in this file.
+EnvironmentFile=/etc/telif-tanitim/env
+ExecStart=/usr/bin/node node_modules/next/dist/bin/next start -p 3000
+Restart=always
+RestartSec=5
+# Hardening
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/srv/telif-tanitim/.next /srv/telif-tanitim/uploads
+
+[Install]
+WantedBy=multi-user.target

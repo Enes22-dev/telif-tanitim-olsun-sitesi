@@ -1,0 +1,65 @@
+# /etc/nginx/sites-available/telif-tanitim
+# Reverse proxy + TLS termination in front of `next start` on :3000.
+# Obtain the certificate with certbot; it manages the 443 server block's
+# ssl_certificate lines and the HTTP→HTTPS redirect.
+
+server {
+    listen 80;
+    listen [::]:80;
+    server_name telif-tanitim.example www.telif-tanitim.example;
+    # certbot inserts the redirect to https here
+    location / { return 301 https://$host$request_uri; }
+}
+
+server {
+    listen 443 ssl http2;
+    listen [::]:443 ssl http2;
+    server_name telif-tanitim.example www.telif-tanitim.example;
+
+    # ssl_certificate / ssl_certificate_key: managed by certbot
+    add_header Strict-Transport-Security "max-age=63072000; includeSubDomains; preload" always;
+
+    client_max_body_size 220m;   # matches the video upload cap
+    proxy_read_timeout 300s;     # video transcode can run during an upload
+
+    # Compress text responses (HTML/JS/CSS/JSON). Media is already compressed.
+    gzip on;
+    gzip_vary on;
+    gzip_proxied any;
+    gzip_comp_level 5;
+    gzip_min_length 512;
+    gzip_types text/plain text/css application/javascript application/json
+               image/svg+xml application/manifest+json;
+    # brotli on; brotli_types ...;   # if the brotli module is available
+
+    # Uploaded media — served straight from disk (never reaches Next), long
+    # cache, immutable content-random names. Keep UPLOADS_DIR here and in the
+    # app env in sync. No script execution — static files only.
+    location /uploads/ {
+        alias /srv/telif-tanitim/uploads/;
+        access_log off;
+        expires 1y;
+        add_header Cache-Control "public, max-age=31536000, immutable";
+        add_header X-Content-Type-Options "nosniff";
+        types { }
+        default_type application/octet-stream;
+        include /etc/nginx/mime.types;
+    }
+
+    # Next.js static assets
+    location /_next/static/ {
+        proxy_pass http://127.0.0.1:3000;
+        expires 1y;
+        add_header Cache-Control "public, immutable";
+    }
+
+    location / {
+        proxy_pass http://127.0.0.1:3000;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_read_timeout 60s;
+    }
+}

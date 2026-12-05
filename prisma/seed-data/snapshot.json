@@ -1,0 +1,872 @@
+{
+  "siteSettings": [
+    {
+      "id": "default",
+      "siteName": "(Telif)-Tanıtım-Olsun-Sitesi",
+      "seoTitle": "(Telif)-Tanıtım-Olsun-Sitesi",
+      "seoDescription": "Rezervasyon, çok dilli tanıtım sayfaları ve içerik yönetimi.",
+      "externalMenuUrl": null,
+      "addressLine": "Örnek adres",
+      "directionsUrl": null,
+      "mapEmbedUrl": null,
+      "reservationEmail": null,
+      "updatedAt": "2026-09-07T17:35:52.066Z",
+      "logoMediaId": null,
+      "faviconMediaId": null,
+      "ogImageId": null,
+      "i18n": {}
+    }
+  ],
+  "phoneNumbers": [],
+  "openingHours": [
+    {
+      "id": "cmtq8e3p20001h0v9oqdbgu7q",
+      "dayOfWeek": 0,
+      "label": "Pazar",
+      "opensAt": "09:00",
+      "closesAt": "05:00",
+      "isClosed": false,
+      "order": 0,
+      "settingsId": "default",
+      "i18n": {
+        "ar": {
+          "label": "الأحد"
+        },
+        "en": {
+          "label": "Sunday"
+        }
+      }
+    },
+    {
+      "id": "cmtq8e3p40002h0v9o95oj7js",
+      "dayOfWeek": 1,
+      "label": "Pazartesi",
+      "opensAt": "09:00",
+      "closesAt": "05:00",
+      "isClosed": false,
+      "order": 1,
+      "settingsId": "default",
+      "i18n": {
+        "ar": {
+          "label": "الاثنين"
+        },
+        "en": {
+          "label": "Monday"
+        }
+      }
+    },
+    {
+      "id": "cmtq8e3p60003h0v91e90izkp",
+      "dayOfWeek": 2,
+      "label": "Salı",
+      "opensAt": "09:00",
+      "closesAt": "05:00",
+      "isClosed": false,
+      "order": 2,
+      "settingsId": "default",
+      "i18n": {
+        "ar": {
+          "label": "الثلاثاء"
+        },
+        "en": {
+          "label": "Tuesday"
+        }
+      }
+    },
+    {
+      "id": "cmtq8e3p70004h0v92vktl2xi",
+      "dayOfWeek": 3,
+      "label": "Çarşamba",
+      "opensAt": "09:00",
+      "closesAt": "05:00",
+      "isClosed": false,
+      "order": 3,
+      "settingsId": "default",
+      "i18n": {
+        "ar": {
+          "label": "الأربعاء"
+        },
+        "en": {
+          "label": "Wednesday"
+        }
+      }
+    },
+    {
+      "id": "cmtq8e3p90005h0v9dfqhm9jh",
+      "dayOfWeek": 4,
+      "label": "Perşembe",
+      "opensAt": "09:00",
+      "closesAt": "05:00",
+      "isClosed": false,
+      "order": 4,
+      "settingsId": "default",
+      "i18n": {
+        "ar": {
+          "label": "الخميس"
+        },
+        "en": {
+          "label": "Thursday"
+        }
+      }
+    },
+    {
+      "id": "cmtq8e3pb0006h0v9rb3wra6q",
+      "dayOfWeek": 5,
+      "label": "Cuma",
+      "opensAt": "09:00",
+      "closesAt": "05:00",
+      "isClosed": false,
+      "order": 5,
+      "settingsId": "default",
+      "i18n": {
+        "ar": {
+          "label": "الجمعة"
+        },
+        "en": {
+          "label": "Friday"
+        }
+      }
+    },
+    {
+      "id": "cmtq8e3pd0007h0v9n2bf1n8w",
+      "dayOfWeek": 6,
+      "label": "Cumartesi",
+      "opensAt": "09:00",
+      "closesAt": "05:00",
+      "isClosed": false,
+      "order": 6,
+      "settingsId": "default",
+      "i18n": {
+        "ar": {
+          "label": "السبت"
+        },
+        "en": {
+          "label": "Saturday"
+        }
+      }
+    }
+  ],
+  "socialLinks": [],
+  "ctas": [
+    {
+      "id": "cmtq8e3py0009h0v9trlw31ny",
+      "key": "hero_primary",
+      "label": "Rezervasyon Yap",
+      "type": "INTERNAL",
+      "href": "/rezervasyon",
+      "target": "SELF",
+      "isEnabled": true,
+      "order": 0,
+      "updatedAt": "2026-09-07T17:35:52.078Z",
+      "i18n": {
+        "ar": {
+          "label": "احجز طاولة"
+        },
+        "en": {
+          "label": "Book a Table"
+        }
+      }
+    },
+    {
+      "id": "cmtq8e3q4000bh0v93dehnyh8",
+      "key": "home_reservation_band",
+      "label": "Rezervasyon Yap",
+      "type": "INTERNAL",
+      "href": "/rezervasyon",
+      "target": "SELF",
+      "isEnabled": true,
+      "order": 0,
+      "updatedAt": "2026-09-07T17:35:52.079Z",
+      "i18n": {
+        "ar": {
+          "label": "احجز طاولة"
+        },
+        "en": {
+          "label": "Book a Table"
+        }
+      }
+    },
+    {
+      "id": "cmtq8e3q6000ch0v9t5e8agm4",
+      "key": "home_menu_preview",
+      "label": "Menüyü İncele",
+      "type": "EXTERNAL",
+      "href": "https://example.org",
+      "target": "SELF",
+      "isEnabled": false,
+      "order": 0,
+      "updatedAt": "2026-09-07T17:35:52.080Z",
+      "i18n": {}
+    },
+    {
+      "id": "cmtq8e3q8000dh0v9ec1zh1zs",
+      "key": "about_primary",
+      "label": "Rezervasyon Yap",
+      "type": "INTERNAL",
+      "href": "/rezervasyon",
+      "target": "SELF",
+      "isEnabled": true,
+      "order": 0,
+      "updatedAt": "2026-09-07T17:35:52.081Z",
+      "i18n": {
+        "ar": {
+          "label": "احجز طاولة"
+        },
+        "en": {
+          "label": "Book a Table"
+        }
+      }
+    },
+    {
+      "id": "cmtq8e3q2000ah0v9vbwb8sm3",
+      "key": "hero_secondary",
+      "label": "Menü",
+      "type": "EXTERNAL",
+      "href": "https://example.org",
+      "target": "SELF",
+      "isEnabled": false,
+      "order": 1,
+      "updatedAt": "2026-09-07T17:35:52.082Z",
+      "i18n": {}
+    }
+  ],
+  "hero": [
+    {
+      "id": "default",
+      "title": "(Telif)-Tanıtım-Olsun-Sitesi",
+      "subtitle": "Kurgusal tanıtım içeriği.",
+      "desktopVideoId": "cmtr1v3u3000688v91yk0prtg",
+      "mobileVideoId": "cmtr1v3u3000688v91yk0prtg",
+      "posterId": null,
+      "showScrollHint": true,
+      "updatedAt": "2026-09-07T17:35:52.085Z",
+      "menuBody": "Kurgusal tanıtım içeriği.",
+      "menuCtaLabel": "Menüyü İncele",
+      "menuEyebrow": "Sofradan",
+      "menuTitle": "(Telif)-Tanıtım-Olsun-Sitesi",
+      "introBody": "Kurgusal tanıtım içeriği.",
+      "introEnabled": false,
+      "introEyebrow": "Bir akşamdan fazlası",
+      "introTitle": "(Telif)-Tanıtım-Olsun-Sitesi",
+      "reserveBody": "Kurgusal tanıtım içeriği.",
+      "reserveCtaLabel": "Rezervasyon Yap",
+      "reserveEnabled": true,
+      "reserveTitle": "(Telif)-Tanıtım-Olsun-Sitesi",
+      "i18n": {}
+    }
+  ],
+  "backgrounds": [
+    {
+      "id": "default",
+      "homeContentId": "cmtrktcuw000yysv9um5p3nt4",
+      "homeValuesId": "cmtri8ugq000qqgv9q8pihzll",
+      "homeMenuId": "cmtrhtmjl000dqgv9rvyvtlic",
+      "aboutId": "cmtrjc1lg0002ysv9hh3jze5u",
+      "legalId": "cmtrjc1lg0002ysv9hh3jze5u",
+      "updatedAt": "2026-09-07T17:35:52.089Z",
+      "homeReserveId": "cmtri2pkx000nqgv9cfqj7mpp"
+    }
+  ],
+  "homepageSections": [
+    {
+      "id": "cmtriwvbf0011qgv9j2i4lmci",
+      "type": "IMAGE_TEXT",
+      "title": "Örnek bölüm 1",
+      "subtitle": "Kurgusal tanıtım içeriği.",
+      "bodyHtml": "<p>Bu bölüm kurgusal portföy demosu için hazırlanmıştır.</p>",
+      "imageId": "cmtrk7kez000aysv9w5kdg7l2",
+      "mobileImageId": "cmtrk7kez000aysv9w5kdg7l2",
+      "videoId": null,
+      "ctaLabel": null,
+      "ctaType": null,
+      "ctaHref": null,
+      "ctaTarget": "SELF",
+      "ctaEnabled": false,
+      "alignment": "IMAGE_RIGHT",
+      "animation": "FADE_UP",
+      "order": 0,
+      "isActive": true,
+      "status": "PUBLISHED",
+      "publishedAt": "2026-09-07T09:14:22.112Z",
+      "createdAt": "2026-09-07T08:37:31.275Z",
+      "updatedAt": "2026-09-07T17:35:52.092Z",
+      "i18n": {}
+    },
+    {
+      "id": "cmtrkdamu000gysv9lnj9mzal",
+      "type": "IMAGE_TEXT",
+      "title": "Örnek bölüm 2",
+      "subtitle": "Kurgusal tanıtım içeriği.",
+      "bodyHtml": "<p>Bu bölüm kurgusal portföy demosu için hazırlanmıştır.</p>",
+      "imageId": "cmtrkdmr2000iysv99zmuiwer",
+      "mobileImageId": "cmtrkdmr2000iysv99zmuiwer",
+      "videoId": null,
+      "ctaLabel": null,
+      "ctaType": null,
+      "ctaHref": null,
+      "ctaTarget": "SELF",
+      "ctaEnabled": false,
+      "alignment": "IMAGE_LEFT",
+      "animation": "FADE_UP",
+      "order": 1,
+      "isActive": true,
+      "status": "PUBLISHED",
+      "publishedAt": "2026-09-07T09:23:51.767Z",
+      "createdAt": "2026-09-07T09:18:17.238Z",
+      "updatedAt": "2026-09-07T17:35:52.095Z",
+      "i18n": {}
+    },
+    {
+      "id": "cmtrkjhff000mysv9au81mk89",
+      "type": "IMAGE_TEXT",
+      "title": "Örnek bölüm 3",
+      "subtitle": "Kurgusal tanıtım içeriği.",
+      "bodyHtml": "<p>Bu bölüm kurgusal portföy demosu için hazırlanmıştır.</p>",
+      "imageId": "cmtrkjnyr000oysv9onrm28lh",
+      "mobileImageId": "cmtrkjnyr000oysv9onrm28lh",
+      "videoId": null,
+      "ctaLabel": null,
+      "ctaType": null,
+      "ctaHref": null,
+      "ctaTarget": "SELF",
+      "ctaEnabled": false,
+      "alignment": "IMAGE_RIGHT",
+      "animation": "FADE_UP",
+      "order": 2,
+      "isActive": true,
+      "status": "PUBLISHED",
+      "publishedAt": "2026-09-07T09:23:31.254Z",
+      "createdAt": "2026-09-07T09:23:05.979Z",
+      "updatedAt": "2026-09-07T17:35:52.096Z",
+      "i18n": {}
+    }
+  ],
+  "homepageValues": [
+    {
+      "id": "cmtq8e3qb000eh0v9qz81o08r",
+      "title": "Örnek bölüm 1",
+      "description": "Kurgusal tanıtım içeriği.",
+      "order": 0,
+      "isActive": true,
+      "i18n": {}
+    },
+    {
+      "id": "cmtq8e3qd000fh0v9el1pshtx",
+      "title": "Örnek bölüm 2",
+      "description": "Kurgusal tanıtım içeriği.",
+      "order": 1,
+      "isActive": true,
+      "i18n": {}
+    },
+    {
+      "id": "cmtq8e3qe000gh0v95kc2yrtc",
+      "title": "Örnek bölüm 3",
+      "description": "Kurgusal tanıtım içeriği.",
+      "order": 2,
+      "isActive": true,
+      "i18n": {}
+    },
+    {
+      "id": "cmtq8e3qf000hh0v9eh028859",
+      "title": "Örnek bölüm 4",
+      "description": "Kurgusal tanıtım içeriği.",
+      "order": 3,
+      "isActive": true,
+      "i18n": {}
+    }
+  ],
+  "aboutPage": [
+    {
+      "id": "default",
+      "title": "Örnek bölüm 1",
+      "subtitle": "Kurgusal tanıtım içeriği.",
+      "introHtml": "<p>Bu bölüm kurgusal portföy demosu için hazırlanmıştır.</p>",
+      "updatedAt": "2026-09-07T17:35:52.103Z",
+      "i18n": {}
+    }
+  ],
+  "aboutSections": [
+    {
+      "id": "cmtrkwvqi0014ysv9j21ardyi",
+      "pageId": "default",
+      "title": "Örnek bölüm 1",
+      "bodyHtml": "<p>Bu bölüm kurgusal portföy demosu için hazırlanmıştır.</p>",
+      "imageId": "cmtrnrqsg000e64v9biojd31v",
+      "mobileImageId": "cmtrnrqsg000e64v9biojd31v",
+      "alignment": "IMAGE_LEFT",
+      "order": 0,
+      "isActive": true,
+      "i18n": {}
+    },
+    {
+      "id": "cmtrkxmnw0016ysv9fkc348y7",
+      "pageId": "default",
+      "title": "Örnek bölüm 2",
+      "bodyHtml": "<p>Bu bölüm kurgusal portföy demosu için hazırlanmıştır.</p>",
+      "imageId": "cmtrnrljp000c64v9b2ok26hj",
+      "mobileImageId": "cmtrnrljp000c64v9b2ok26hj",
+      "alignment": "IMAGE_RIGHT",
+      "order": 1,
+      "isActive": true,
+      "i18n": {}
+    }
+  ],
+  "reservationSettings": [
+    {
+      "id": "default",
+      "title": "Örnek bölüm 1",
+      "descriptionHtml": "<p>Bu bölüm kurgusal portföy demosu için hazırlanmıştır.</p>",
+      "showMobileStickyCta": true,
+      "backgroundId": null,
+      "updatedAt": "2026-09-07T17:48:14.659Z",
+      "i18n": {}
+    }
+  ],
+  "legalPages": [
+    {
+      "id": "cmtq8e3qm000kh0v922mkidnw",
+      "slug": "aydinlatma-metni",
+      "title": "Aydınlatma Metni",
+      "subtitle": "Kurgusal tanıtım içeriği.",
+      "bodyHtml": "<p>Bu bölüm kurgusal portföy demosu için hazırlanmıştır.</p>",
+      "status": "PUBLISHED",
+      "effectiveDate": "2026-09-06T15:00:00.000Z",
+      "publishedAt": "2026-09-07T13:44:02.138Z",
+      "updatedAt": "2026-09-07T17:35:52.110Z",
+      "i18n": {}
+    },
+    {
+      "id": "cmtq8e3qq000mh0v9idq91s4s",
+      "slug": "cerez-politikasi",
+      "title": "Çerez Politikası",
+      "subtitle": "Kurgusal tanıtım içeriği.",
+      "bodyHtml": "<p>Bu bölüm kurgusal portföy demosu için hazırlanmıştır.</p>",
+      "status": "PUBLISHED",
+      "effectiveDate": "2026-09-06T15:00:00.000Z",
+      "publishedAt": "2026-09-07T13:44:02.138Z",
+      "updatedAt": "2026-09-07T17:35:52.112Z",
+      "i18n": {}
+    },
+    {
+      "id": "cmtq8e3qo000lh0v9ewq7krci",
+      "slug": "gizlilik-politikasi",
+      "title": "Gizlilik Politikası",
+      "subtitle": "Kurgusal tanıtım içeriği.",
+      "bodyHtml": "<p>Bu bölüm kurgusal portföy demosu için hazırlanmıştır.</p>",
+      "status": "PUBLISHED",
+      "effectiveDate": "2026-09-06T15:00:00.000Z",
+      "publishedAt": "2026-09-07T13:44:02.138Z",
+      "updatedAt": "2026-09-07T17:35:52.113Z",
+      "i18n": {}
+    },
+    {
+      "id": "cmtq8e3ql000jh0v992eqa01o",
+      "slug": "kgkk",
+      "title": "Kamera Kayıtları ve Fiziksel Güvenlik Aydınlatma Metni",
+      "subtitle": "Kurgusal tanıtım içeriği.",
+      "bodyHtml": "<p>Bu bölüm kurgusal portföy demosu için hazırlanmıştır.</p>",
+      "status": "PUBLISHED",
+      "effectiveDate": "2026-09-06T15:00:00.000Z",
+      "publishedAt": "2026-09-07T13:44:02.138Z",
+      "updatedAt": "2026-09-07T17:35:52.115Z",
+      "i18n": {}
+    },
+    {
+      "id": "cmtq8e3qj000ih0v9u5vszgm5",
+      "slug": "kvkk",
+      "title": "Kişisel Verilerin Korunması ve İşlenmesi Politikası",
+      "subtitle": "Kurgusal tanıtım içeriği.",
+      "bodyHtml": "<p>Bu bölüm kurgusal portföy demosu için hazırlanmıştır.</p>",
+      "status": "PUBLISHED",
+      "effectiveDate": "2026-09-06T15:00:00.000Z",
+      "publishedAt": "2026-09-07T13:44:02.138Z",
+      "updatedAt": "2026-09-07T17:35:52.116Z",
+      "i18n": {}
+    }
+  ],
+  "mediaAssets": [
+    {
+      "id": "cmtr1v3u3000688v91yk0prtg",
+      "kind": "VIDEO",
+      "storageKey": "mtr1v1l2-0370a2e0b06223d380068c32042703c1.mp4",
+      "originalFilename": "mtr1v1l2-0370a2e0b06223d380068c32042703c1.mp4",
+      "mimeType": "video/mp4",
+      "sizeBytes": 49862,
+      "width": 720,
+      "height": 1280,
+      "durationSeconds": 4,
+      "altText": "Özgün tanıtım çizimi 1",
+      "title": "Demo görseli 1",
+      "caption": null,
+      "variants": {
+        "poster": "mtr1v1l2-0370a2e0b06223d380068c32042703c1.poster.jpg",
+        "optimized": "mtr1v1l2-0370a2e0b06223d380068c32042703c1.opt.mp4"
+      },
+      "createdById": "cmtq8e3xx000nh0v95kw7fdga",
+      "createdAt": "2026-09-07T00:40:15.531Z",
+      "updatedAt": "2026-09-07T17:35:51.878Z"
+    },
+    {
+      "id": "cmtr4z5fd0003tgv9rcniv91y",
+      "kind": "IMAGE",
+      "storageKey": "mtr4z5b0-17441f45e31901a2dcd058a976900c7c.jpg",
+      "originalFilename": "mtr4z5b0-17441f45e31901a2dcd058a976900c7c.jpg",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 54552,
+      "width": 1170,
+      "height": 780,
+      "durationSeconds": null,
+      "altText": "Özgün tanıtım çizimi 2",
+      "title": "Demo görseli 2",
+      "caption": null,
+      "variants": {
+        "w480": "mtr4z5b0-17441f45e31901a2dcd058a976900c7c.w480.webp",
+        "w768": "mtr4z5b0-17441f45e31901a2dcd058a976900c7c.w768.webp",
+        "optimized": "mtr4z5b0-17441f45e31901a2dcd058a976900c7c.w768.webp",
+        "thumbnail": "mtr4z5b0-17441f45e31901a2dcd058a976900c7c.thumb.webp"
+      },
+      "createdById": "cmtq8e3xx000nh0v95kw7fdga",
+      "createdAt": "2026-09-07T02:07:23.065Z",
+      "updatedAt": "2026-09-07T17:35:52.047Z"
+    },
+    {
+      "id": "cmtrhmjp00007qgv90kp8suly",
+      "kind": "IMAGE",
+      "storageKey": "mtrhmjb7-ac701ec7dd532a73939a622dadc472b3.png",
+      "originalFilename": "mtrhmjb7-ac701ec7dd532a73939a622dadc472b3.png",
+      "mimeType": "image/png",
+      "sizeBytes": 19054,
+      "width": 2172,
+      "height": 724,
+      "durationSeconds": null,
+      "altText": "Özgün tanıtım çizimi 3",
+      "title": "Demo görseli 3",
+      "caption": null,
+      "variants": {
+        "w480": "mtrhmjb7-ac701ec7dd532a73939a622dadc472b3.w480.webp",
+        "w768": "mtrhmjb7-ac701ec7dd532a73939a622dadc472b3.w768.webp",
+        "w1200": "mtrhmjb7-ac701ec7dd532a73939a622dadc472b3.w1200.webp",
+        "w1600": "mtrhmjb7-ac701ec7dd532a73939a622dadc472b3.w1600.webp",
+        "w2000": "mtrhmjb7-ac701ec7dd532a73939a622dadc472b3.w2000.webp",
+        "optimized": "mtrhmjb7-ac701ec7dd532a73939a622dadc472b3.w2000.webp",
+        "thumbnail": "mtrhmjb7-ac701ec7dd532a73939a622dadc472b3.thumb.webp"
+      },
+      "createdById": "cmtq8e3xx000nh0v95kw7fdga",
+      "createdAt": "2026-09-07T08:01:30.036Z",
+      "updatedAt": "2026-09-07T17:35:52.050Z"
+    },
+    {
+      "id": "cmtrhtmjl000dqgv9rvyvtlic",
+      "kind": "IMAGE",
+      "storageKey": "mtrhtm4m-e5f02d6f6922cbe9a3185a2dc6fa626d.png",
+      "originalFilename": "mtrhtm4m-e5f02d6f6922cbe9a3185a2dc6fa626d.png",
+      "mimeType": "image/png",
+      "sizeBytes": 19054,
+      "width": 2172,
+      "height": 724,
+      "durationSeconds": null,
+      "altText": "Özgün tanıtım çizimi 4",
+      "title": "Demo görseli 4",
+      "caption": null,
+      "variants": {
+        "w480": "mtrhtm4m-e5f02d6f6922cbe9a3185a2dc6fa626d.w480.webp",
+        "w768": "mtrhtm4m-e5f02d6f6922cbe9a3185a2dc6fa626d.w768.webp",
+        "w1200": "mtrhtm4m-e5f02d6f6922cbe9a3185a2dc6fa626d.w1200.webp",
+        "w1600": "mtrhtm4m-e5f02d6f6922cbe9a3185a2dc6fa626d.w1600.webp",
+        "w2000": "mtrhtm4m-e5f02d6f6922cbe9a3185a2dc6fa626d.w2000.webp",
+        "optimized": "mtrhtm4m-e5f02d6f6922cbe9a3185a2dc6fa626d.w2000.webp",
+        "thumbnail": "mtrhtm4m-e5f02d6f6922cbe9a3185a2dc6fa626d.thumb.webp"
+      },
+      "createdById": "cmtq8e3xx000nh0v95kw7fdga",
+      "createdAt": "2026-09-07T08:07:00.321Z",
+      "updatedAt": "2026-09-07T17:35:52.051Z"
+    },
+    {
+      "id": "cmtri2pkx000nqgv9cfqj7mpp",
+      "kind": "IMAGE",
+      "storageKey": "mtri2p5c-a4ff9f0c5b7adf04ff9c6c1acce29608.png",
+      "originalFilename": "mtri2p5c-a4ff9f0c5b7adf04ff9c6c1acce29608.png",
+      "mimeType": "image/png",
+      "sizeBytes": 19054,
+      "width": 2172,
+      "height": 724,
+      "durationSeconds": null,
+      "altText": "Özgün tanıtım çizimi 5",
+      "title": "Demo görseli 5",
+      "caption": null,
+      "variants": {
+        "w480": "mtri2p5c-a4ff9f0c5b7adf04ff9c6c1acce29608.w480.webp",
+        "w768": "mtri2p5c-a4ff9f0c5b7adf04ff9c6c1acce29608.w768.webp",
+        "w1200": "mtri2p5c-a4ff9f0c5b7adf04ff9c6c1acce29608.w1200.webp",
+        "w1600": "mtri2p5c-a4ff9f0c5b7adf04ff9c6c1acce29608.w1600.webp",
+        "w2000": "mtri2p5c-a4ff9f0c5b7adf04ff9c6c1acce29608.w2000.webp",
+        "optimized": "mtri2p5c-a4ff9f0c5b7adf04ff9c6c1acce29608.w2000.webp",
+        "thumbnail": "mtri2p5c-a4ff9f0c5b7adf04ff9c6c1acce29608.thumb.webp"
+      },
+      "createdById": "cmtq8e3xx000nh0v95kw7fdga",
+      "createdAt": "2026-09-07T08:14:04.161Z",
+      "updatedAt": "2026-09-07T17:35:52.052Z"
+    },
+    {
+      "id": "cmtri8ugq000qqgv9q8pihzll",
+      "kind": "IMAGE",
+      "storageKey": "mtri8u5g-d60769c460c81311c1b45c2080980e60.png",
+      "originalFilename": "mtri8u5g-d60769c460c81311c1b45c2080980e60.png",
+      "mimeType": "image/png",
+      "sizeBytes": 21516,
+      "width": 1784,
+      "height": 882,
+      "durationSeconds": null,
+      "altText": "Özgün tanıtım çizimi 6",
+      "title": "Demo görseli 6",
+      "caption": null,
+      "variants": {
+        "w480": "mtri8u5g-d60769c460c81311c1b45c2080980e60.w480.webp",
+        "w768": "mtri8u5g-d60769c460c81311c1b45c2080980e60.w768.webp",
+        "w1200": "mtri8u5g-d60769c460c81311c1b45c2080980e60.w1200.webp",
+        "w1600": "mtri8u5g-d60769c460c81311c1b45c2080980e60.w1600.webp",
+        "optimized": "mtri8u5g-d60769c460c81311c1b45c2080980e60.w1600.webp",
+        "thumbnail": "mtri8u5g-d60769c460c81311c1b45c2080980e60.thumb.webp"
+      },
+      "createdById": "cmtq8e3xx000nh0v95kw7fdga",
+      "createdAt": "2026-09-07T08:18:50.426Z",
+      "updatedAt": "2026-09-07T17:35:52.053Z"
+    },
+    {
+      "id": "cmtrjc1lg0002ysv9hh3jze5u",
+      "kind": "IMAGE",
+      "storageKey": "mtrjc19j-95df1db3854a80191510438215c1f84f.png",
+      "originalFilename": "mtrjc19j-95df1db3854a80191510438215c1f84f.png",
+      "mimeType": "image/png",
+      "sizeBytes": 21728,
+      "width": 1672,
+      "height": 941,
+      "durationSeconds": null,
+      "altText": "Özgün tanıtım çizimi 7",
+      "title": "Demo görseli 7",
+      "caption": null,
+      "variants": {
+        "w480": "mtrjc19j-95df1db3854a80191510438215c1f84f.w480.webp",
+        "w768": "mtrjc19j-95df1db3854a80191510438215c1f84f.w768.webp",
+        "w1200": "mtrjc19j-95df1db3854a80191510438215c1f84f.w1200.webp",
+        "w1600": "mtrjc19j-95df1db3854a80191510438215c1f84f.w1600.webp",
+        "optimized": "mtrjc19j-95df1db3854a80191510438215c1f84f.w1600.webp",
+        "thumbnail": "mtrjc19j-95df1db3854a80191510438215c1f84f.thumb.webp"
+      },
+      "createdById": "cmtq8e3xx000nh0v95kw7fdga",
+      "createdAt": "2026-09-07T08:49:19.252Z",
+      "updatedAt": "2026-09-07T17:35:52.055Z"
+    },
+    {
+      "id": "cmtrk7kez000aysv9w5kdg7l2",
+      "kind": "IMAGE",
+      "storageKey": "mtrk7k8z-1f61e6b273f9e5e82ac28a76d122504f.png",
+      "originalFilename": "mtrk7k8z-1f61e6b273f9e5e82ac28a76d122504f.png",
+      "mimeType": "image/png",
+      "sizeBytes": 23047,
+      "width": 1024,
+      "height": 1536,
+      "durationSeconds": null,
+      "altText": "Özgün tanıtım çizimi 8",
+      "title": "Demo görseli 8",
+      "caption": null,
+      "variants": {
+        "w480": "mtrk7k8z-1f61e6b273f9e5e82ac28a76d122504f.w480.webp",
+        "w768": "mtrk7k8z-1f61e6b273f9e5e82ac28a76d122504f.w768.webp",
+        "optimized": "mtrk7k8z-1f61e6b273f9e5e82ac28a76d122504f.w768.webp",
+        "thumbnail": "mtrk7k8z-1f61e6b273f9e5e82ac28a76d122504f.thumb.webp"
+      },
+      "createdById": "cmtq8e3xx000nh0v95kw7fdga",
+      "createdAt": "2026-09-07T09:13:49.979Z",
+      "updatedAt": "2026-09-07T17:35:52.056Z"
+    },
+    {
+      "id": "cmtrkdmr2000iysv99zmuiwer",
+      "kind": "IMAGE",
+      "storageKey": "mtrkdmks-9e43a5b47e0a6f3a3fa6bec7c7d52a2f.png",
+      "originalFilename": "mtrkdmks-9e43a5b47e0a6f3a3fa6bec7c7d52a2f.png",
+      "mimeType": "image/png",
+      "sizeBytes": 23047,
+      "width": 1024,
+      "height": 1536,
+      "durationSeconds": null,
+      "altText": "Özgün tanıtım çizimi 9",
+      "title": "Demo görseli 9",
+      "caption": null,
+      "variants": {
+        "w480": "mtrkdmks-9e43a5b47e0a6f3a3fa6bec7c7d52a2f.w480.webp",
+        "w768": "mtrkdmks-9e43a5b47e0a6f3a3fa6bec7c7d52a2f.w768.webp",
+        "optimized": "mtrkdmks-9e43a5b47e0a6f3a3fa6bec7c7d52a2f.w768.webp",
+        "thumbnail": "mtrkdmks-9e43a5b47e0a6f3a3fa6bec7c7d52a2f.thumb.webp"
+      },
+      "createdById": "cmtq8e3xx000nh0v95kw7fdga",
+      "createdAt": "2026-09-07T09:18:32.942Z",
+      "updatedAt": "2026-09-07T17:35:52.057Z"
+    },
+    {
+      "id": "cmtrkjnyr000oysv9onrm28lh",
+      "kind": "IMAGE",
+      "storageKey": "mtrkjnqi-d931084c9d4f990210dbfc518d858786.png",
+      "originalFilename": "mtrkjnqi-d931084c9d4f990210dbfc518d858786.png",
+      "mimeType": "image/png",
+      "sizeBytes": 21970,
+      "width": 1536,
+      "height": 1024,
+      "durationSeconds": null,
+      "altText": "Özgün tanıtım çizimi 10",
+      "title": "Demo görseli 10",
+      "caption": null,
+      "variants": {
+        "w480": "mtrkjnqi-d931084c9d4f990210dbfc518d858786.w480.webp",
+        "w768": "mtrkjnqi-d931084c9d4f990210dbfc518d858786.w768.webp",
+        "w1200": "mtrkjnqi-d931084c9d4f990210dbfc518d858786.w1200.webp",
+        "optimized": "mtrkjnqi-d931084c9d4f990210dbfc518d858786.w1200.webp",
+        "thumbnail": "mtrkjnqi-d931084c9d4f990210dbfc518d858786.thumb.webp"
+      },
+      "createdById": "cmtq8e3xx000nh0v95kw7fdga",
+      "createdAt": "2026-09-07T09:23:14.451Z",
+      "updatedAt": "2026-09-07T17:35:52.058Z"
+    },
+    {
+      "id": "cmtrkorbh000vysv98pv1vb9h",
+      "kind": "IMAGE",
+      "storageKey": "mtrkor5z-e4db742d34d40421997ffa5e173890d5.jpg",
+      "originalFilename": "mtrkor5z-e4db742d34d40421997ffa5e173890d5.jpg",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 81206,
+      "width": 1024,
+      "height": 1365,
+      "durationSeconds": null,
+      "altText": "Özgün tanıtım çizimi 11",
+      "title": "Demo görseli 11",
+      "caption": null,
+      "variants": {
+        "w480": "mtrkor5z-e4db742d34d40421997ffa5e173890d5.w480.webp",
+        "w768": "mtrkor5z-e4db742d34d40421997ffa5e173890d5.w768.webp",
+        "optimized": "mtrkor5z-e4db742d34d40421997ffa5e173890d5.w768.webp",
+        "thumbnail": "mtrkor5z-e4db742d34d40421997ffa5e173890d5.thumb.webp"
+      },
+      "createdById": "cmtq8e3xx000nh0v95kw7fdga",
+      "createdAt": "2026-09-07T09:27:12.077Z",
+      "updatedAt": "2026-09-07T17:35:52.059Z"
+    },
+    {
+      "id": "cmtrktcuw000yysv9um5p3nt4",
+      "kind": "IMAGE",
+      "storageKey": "mtrktcon-dce9854a9ee11cf5878095e6978bdf57.png",
+      "originalFilename": "mtrktcon-dce9854a9ee11cf5878095e6978bdf57.png",
+      "mimeType": "image/png",
+      "sizeBytes": 23605,
+      "width": 1125,
+      "height": 1398,
+      "durationSeconds": null,
+      "altText": "Özgün tanıtım çizimi 12",
+      "title": "Demo görseli 12",
+      "caption": null,
+      "variants": {
+        "w480": "mtrktcon-dce9854a9ee11cf5878095e6978bdf57.w480.webp",
+        "w768": "mtrktcon-dce9854a9ee11cf5878095e6978bdf57.w768.webp",
+        "optimized": "mtrktcon-dce9854a9ee11cf5878095e6978bdf57.w768.webp",
+        "thumbnail": "mtrktcon-dce9854a9ee11cf5878095e6978bdf57.thumb.webp"
+      },
+      "createdById": "cmtq8e3xx000nh0v95kw7fdga",
+      "createdAt": "2026-09-07T09:30:46.616Z",
+      "updatedAt": "2026-09-07T17:35:52.060Z"
+    },
+    {
+      "id": "cmtrnppqo000764v935gua8xk",
+      "kind": "IMAGE",
+      "storageKey": "mtrnppgb-124ea4031afe885a3356384f69f10234.png",
+      "originalFilename": "mtrnppgb-124ea4031afe885a3356384f69f10234.png",
+      "mimeType": "image/png",
+      "sizeBytes": 22210,
+      "width": 1484,
+      "height": 1060,
+      "durationSeconds": null,
+      "altText": "Özgün tanıtım çizimi 13",
+      "title": "Demo görseli 13",
+      "caption": null,
+      "variants": {
+        "w480": "mtrnppgb-124ea4031afe885a3356384f69f10234.w480.webp",
+        "w768": "mtrnppgb-124ea4031afe885a3356384f69f10234.w768.webp",
+        "w1200": "mtrnppgb-124ea4031afe885a3356384f69f10234.w1200.webp",
+        "optimized": "mtrnppgb-124ea4031afe885a3356384f69f10234.w1200.webp",
+        "thumbnail": "mtrnppgb-124ea4031afe885a3356384f69f10234.thumb.webp"
+      },
+      "createdById": "cmtq8e3xx000nh0v95kw7fdga",
+      "createdAt": "2026-09-07T10:51:55.536Z",
+      "updatedAt": "2026-09-07T17:35:52.061Z"
+    },
+    {
+      "id": "cmtrnrljp000c64v9b2ok26hj",
+      "kind": "IMAGE",
+      "storageKey": "mtrnrldy-4969a9f8731383960b3fa2ae456edb77.jpg",
+      "originalFilename": "mtrnrldy-4969a9f8731383960b3fa2ae456edb77.jpg",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 81206,
+      "width": 1024,
+      "height": 1365,
+      "durationSeconds": null,
+      "altText": "Özgün tanıtım çizimi 14",
+      "title": "Demo görseli 14",
+      "caption": null,
+      "variants": {
+        "w480": "mtrnrldy-4969a9f8731383960b3fa2ae456edb77.w480.webp",
+        "w768": "mtrnrldy-4969a9f8731383960b3fa2ae456edb77.w768.webp",
+        "optimized": "mtrnrldy-4969a9f8731383960b3fa2ae456edb77.w768.webp",
+        "thumbnail": "mtrnrldy-4969a9f8731383960b3fa2ae456edb77.thumb.webp"
+      },
+      "createdById": "cmtq8e3xx000nh0v95kw7fdga",
+      "createdAt": "2026-09-07T10:53:23.413Z",
+      "updatedAt": "2026-09-07T17:35:52.062Z"
+    },
+    {
+      "id": "cmtrnrqsg000e64v9biojd31v",
+      "kind": "IMAGE",
+      "storageKey": "mtrnrqmu-3f92573393c667985899b7195eea214b.jpg",
+      "originalFilename": "mtrnrqmu-3f92573393c667985899b7195eea214b.jpg",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 99873,
+      "width": 1170,
+      "height": 1552,
+      "durationSeconds": null,
+      "altText": "Özgün tanıtım çizimi 15",
+      "title": "Demo görseli 15",
+      "caption": null,
+      "variants": {
+        "w480": "mtrnrqmu-3f92573393c667985899b7195eea214b.w480.webp",
+        "w768": "mtrnrqmu-3f92573393c667985899b7195eea214b.w768.webp",
+        "optimized": "mtrnrqmu-3f92573393c667985899b7195eea214b.w768.webp",
+        "thumbnail": "mtrnrqmu-3f92573393c667985899b7195eea214b.thumb.webp"
+      },
+      "createdById": "cmtq8e3xx000nh0v95kw7fdga",
+      "createdAt": "2026-09-07T10:53:30.208Z",
+      "updatedAt": "2026-09-07T17:35:52.062Z"
+    },
+    {
+      "id": "cmtroai5e000i64v98i279iex",
+      "kind": "IMAGE",
+      "storageKey": "mtroahih-24a1d8aaa0e4f91c64692cf34d4040b9.png",
+      "originalFilename": "mtroahih-24a1d8aaa0e4f91c64692cf34d4040b9.png",
+      "mimeType": "image/png",
+      "sizeBytes": 21480,
+      "width": 1774,
+      "height": 887,
+      "durationSeconds": null,
+      "altText": "Özgün tanıtım çizimi 16",
+      "title": "Demo görseli 16",
+      "caption": null,
+      "variants": {
+        "w480": "mtroahih-24a1d8aaa0e4f91c64692cf34d4040b9.w480.webp",
+        "w768": "mtroahih-24a1d8aaa0e4f91c64692cf34d4040b9.w768.webp",
+        "w1200": "mtroahih-24a1d8aaa0e4f91c64692cf34d4040b9.w1200.webp",
+        "w1600": "mtroahih-24a1d8aaa0e4f91c64692cf34d4040b9.w1600.webp",
+        "optimized": "mtroahih-24a1d8aaa0e4f91c64692cf34d4040b9.w1600.webp",
+        "thumbnail": "mtroahih-24a1d8aaa0e4f91c64692cf34d4040b9.thumb.webp"
+      },
+      "createdById": "cmtq8e3xx000nh0v95kw7fdga",
+      "createdAt": "2026-09-07T14:08:05.474Z",
+      "updatedAt": "2026-09-07T17:35:52.063Z"
+    }
+  ]
+}

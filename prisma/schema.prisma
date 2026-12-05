@@ -1,0 +1,445 @@
+// (Telif)-Tanıtım-Olsun-Sitesi — data model
+// Docs: https://pris.ly/d/prisma-schema
+// Datasource URL is provided by prisma7.config.ts (from process.env.DATABASE_URL).
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ─────────────────────────────────────────────────────────────
+// Enums
+// ─────────────────────────────────────────────────────────────
+
+enum Role {
+  SUPER_ADMIN
+  ADMIN
+  EDITOR
+}
+
+enum MediaKind {
+  IMAGE
+  VIDEO
+}
+
+enum SectionType {
+  IMAGE_TEXT
+  ATMOSPHERE
+  EXPERIENCE
+  MENU_PREVIEW
+  RESERVATION_BAND
+  GALLERY
+}
+
+enum Alignment {
+  IMAGE_LEFT
+  IMAGE_RIGHT
+}
+
+enum AnimationType {
+  NONE
+  FADE
+  FADE_UP
+  SLIDE
+  CLIP_REVEAL
+  SCALE
+  PARALLAX
+}
+
+enum CtaType {
+  INTERNAL // same-site route, e.g. /rezervasyon
+  EXTERNAL // validated absolute URL, e.g. https://telif-tanitim-olsun-sitesi.example
+  PHONE // tel: link built from a configured phone number
+  SCROLL // in-page smooth scroll to an anchor, no navigation
+}
+
+enum LinkTarget {
+  SELF
+  BLANK
+}
+
+enum ContentStatus {
+  DRAFT
+  PUBLISHED
+}
+
+enum AuditResult {
+  SUCCESS
+  FAILURE
+}
+
+// ─────────────────────────────────────────────────────────────
+// Auth / admin
+// ─────────────────────────────────────────────────────────────
+
+model AdminUser {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  passwordHash String
+  name         String
+  role         Role      @default(EDITOR)
+  isActive     Boolean   @default(true)
+  lastLoginAt  DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  auditLogs     AuditLog[]
+  uploadedMedia MediaAsset[] @relation("MediaUploader")
+
+  @@map("admin_users")
+}
+
+model LoginAttempt {
+  id         String   @id @default(cuid())
+  identifier String // lowercased email attempted
+  ipHash     String // sha-256 of client IP + server salt
+  success    Boolean  @default(false)
+  createdAt  DateTime @default(now())
+
+  @@index([identifier, createdAt])
+  @@index([ipHash, createdAt])
+  @@map("login_attempts")
+}
+
+model AuditLog {
+  id         String      @id @default(cuid())
+  actor      AdminUser?  @relation(fields: [actorId], references: [id], onDelete: SetNull)
+  actorId    String?
+  actorEmail String?
+  action     String // e.g. "content.updated", "media.deleted", "admin.login"
+  resource   String? // e.g. "HomepageSection"
+  resourceId String?
+  result     AuditResult @default(SUCCESS)
+  ipHash     String?
+  userAgent  String?
+  metadata   Json?
+  createdAt  DateTime    @default(now())
+
+  @@index([createdAt])
+  @@index([action, createdAt])
+  @@map("audit_logs")
+}
+
+// ─────────────────────────────────────────────────────────────
+// Media
+// ─────────────────────────────────────────────────────────────
+
+model MediaAsset {
+  id               String     @id @default(cuid())
+  kind             MediaKind
+  storageKey       String     @unique // safe, server-generated path under the uploads root
+  originalFilename String
+  mimeType         String
+  sizeBytes        Int
+  width            Int?
+  height           Int?
+  durationSeconds  Float?
+  altText          String?
+  title            String?
+  caption          String?
+  // Derived renditions: { "optimized": "...", "thumbnail": "...", "mobile": "..." }
+  variants         Json?
+  createdBy        AdminUser? @relation("MediaUploader", fields: [createdById], references: [id], onDelete: SetNull)
+  createdById      String?
+  createdAt        DateTime   @default(now())
+  updatedAt        DateTime   @updatedAt
+
+  heroDesktopFor    Hero?                @relation("HeroDesktopVideo")
+  heroMobileFor     Hero?                @relation("HeroMobileVideo")
+  heroPosterFor     Hero?                @relation("HeroPoster")
+  bgHomeContentFor  Backgrounds?         @relation("BgHomeContent")
+  bgHomeValuesFor   Backgrounds?         @relation("BgHomeValues")
+  bgHomeMenuFor     Backgrounds?         @relation("BgHomeMenu")
+  bgAboutFor        Backgrounds?         @relation("BgAbout")
+  bgLegalFor        Backgrounds?         @relation("BgLegal")
+  bgHomeReserveFor  Backgrounds?         @relation("BgHomeReserve")
+  sectionImageFor   HomepageSection[]    @relation("SectionImage")
+  sectionMobileFor  HomepageSection[]    @relation("SectionMobileImage")
+  sectionVideoFor   HomepageSection[]    @relation("SectionVideo")
+  aboutSectionImage AboutSection[]       @relation("AboutSectionImage")
+  aboutSectionMob   AboutSection[]       @relation("AboutSectionMobileImage")
+  logoForSettings   SiteSettings?        @relation("SettingsLogo")
+  faviconForSetting SiteSettings?        @relation("SettingsFavicon")
+  ogForSettings     SiteSettings?        @relation("SettingsOgImage")
+  reservationBgFor  ReservationSettings?
+
+  @@index([kind])
+  @@map("media_assets")
+}
+
+// ─────────────────────────────────────────────────────────────
+// Global site settings (singleton, id = "default")
+// Single source of truth for contact info reused across the site.
+// ─────────────────────────────────────────────────────────────
+
+model SiteSettings {
+  id               String   @id @default("default")
+  siteName         String   @default("(Telif)-Tanıtım-Olsun-Sitesi")
+  seoTitle         String   @default("(Telif)-Tanıtım-Olsun-Sitesi")
+  seoDescription   String   @default("")
+  externalMenuUrl  String   @default("https://telif-tanitim-olsun-sitesi.example")
+  addressLine      String   @default("Kuruçeşme, Muallim Naci Cd. No:105, 34345 Beşiktaş/İstanbul")
+  directionsUrl    String   @default("") // Google Maps "Yol Tarifi Al" link
+  mapEmbedUrl      String   @default("") // iframe src for the embedded map
+  reservationEmail String?
+  i18n             Json? // { en: {...}, ar: {...} } translation overrides
+  updatedAt        DateTime @updatedAt
+
+  logoMedia      MediaAsset? @relation("SettingsLogo", fields: [logoMediaId], references: [id], onDelete: SetNull)
+  logoMediaId    String?     @unique
+  faviconMedia   MediaAsset? @relation("SettingsFavicon", fields: [faviconMediaId], references: [id], onDelete: SetNull)
+  faviconMediaId String?     @unique
+  ogImage        MediaAsset? @relation("SettingsOgImage", fields: [ogImageId], references: [id], onDelete: SetNull)
+  ogImageId      String?     @unique
+
+  phones  PhoneNumber[]
+  hours   OpeningHour[]
+  socials SocialLink[]
+
+  @@map("site_settings")
+}
+
+model PhoneNumber {
+  id                  String       @id @default(cuid())
+  displayNumber       String // e.g. "0533 277 40 50"
+  internationalNumber String // e.g. "+900000000000" (used to build tel: links)
+  label               String? // e.g. "Rezervasyon"
+  i18n                Json?
+  order               Int          @default(0)
+  isActive            Boolean      @default(true)
+  settings            SiteSettings @relation(fields: [settingsId], references: [id], onDelete: Cascade)
+  settingsId          String       @default("default")
+
+  @@index([settingsId, order])
+  @@map("phone_numbers")
+}
+
+model OpeningHour {
+  id         String       @id @default(cuid())
+  dayOfWeek  Int // 0 = Sunday ... 6 = Saturday
+  label      String // e.g. "Pazar"
+  i18n       Json?
+  opensAt    String       @default("09:00")
+  closesAt   String       @default("05:00")
+  isClosed   Boolean      @default(false)
+  order      Int          @default(0)
+  settings   SiteSettings @relation(fields: [settingsId], references: [id], onDelete: Cascade)
+  settingsId String       @default("default")
+
+  @@unique([settingsId, dayOfWeek])
+  @@map("opening_hours")
+}
+
+model SocialLink {
+  id         String       @id @default(cuid())
+  platform   String // e.g. "instagram"
+  url        String
+  isActive   Boolean      @default(true)
+  order      Int          @default(0)
+  settings   SiteSettings @relation(fields: [settingsId], references: [id], onDelete: Cascade)
+  settingsId String       @default("default")
+
+  @@map("social_links")
+}
+
+// ─────────────────────────────────────────────────────────────
+// Reusable CTA definitions (fixed keys), the "clickable URL contract"
+// ─────────────────────────────────────────────────────────────
+
+model Cta {
+  id        String     @id @default(cuid())
+  key       String     @unique // e.g. "hero_primary", "home_reservation_band", "about_primary"
+  label     String
+  type      CtaType    @default(INTERNAL)
+  href      String     @default("/rezervasyon")
+  target    LinkTarget @default(SELF)
+  isEnabled Boolean    @default(true)
+  order     Int        @default(0)
+  i18n      Json?
+  updatedAt DateTime   @updatedAt
+
+  @@map("ctas")
+}
+
+// ─────────────────────────────────────────────────────────────
+// Homepage
+// ─────────────────────────────────────────────────────────────
+
+model Hero {
+  id             String      @id @default("default")
+  title          String      @default("(Telif)-Tanıtım-Olsun-Sitesi")
+  subtitle       String      @default("")
+  desktopVideo   MediaAsset? @relation("HeroDesktopVideo", fields: [desktopVideoId], references: [id], onDelete: SetNull)
+  desktopVideoId String?     @unique
+  mobileVideo    MediaAsset? @relation("HeroMobileVideo", fields: [mobileVideoId], references: [id], onDelete: SetNull)
+  mobileVideoId  String?     @unique
+  poster         MediaAsset? @relation("HeroPoster", fields: [posterId], references: [id], onDelete: SetNull)
+  posterId       String?     @unique
+  showScrollHint Boolean     @default(true)
+
+  // Homepage intro block (shown between the hero and the content sections)
+  introEnabled Boolean @default(true)
+  introEyebrow String  @default("Bir akşamdan fazlası")
+  introTitle   String  @default("(Telif)-Tanıtım-Olsun-Sitesi, Kuruçeşme'de sıcak ışığın ve uzun sohbetlerin mekânı.")
+  introBody    String  @default("İçerik bölümleri admin panelinden yayınlandığında burada görünecek.")
+
+  // Homepage "reservation band" block ("Masanızı Ayırın")
+  reserveEnabled  Boolean @default(true)
+  reserveTitle    String  @default("Masanızı Ayırın")
+  reserveBody     String  @default("Bu akşam için yerinizi ayırtın.")
+  reserveCtaLabel String  @default("Rezervasyon Yap")
+
+  // Homepage "menu preview" block ("Sofradan / Sıcak sunumlar…")
+  menuEyebrow  String @default("Sofradan")
+  menuTitle    String @default("Sıcak sunumlar, dengeli tatlar.")
+  menuBody     String @default("Menümüz ayrı bir QR sistemde güncel tutuluyor.")
+  menuCtaLabel String @default("Menüyü İncele")
+
+  i18n Json?
+
+  updatedAt DateTime @updatedAt
+
+  @@map("hero")
+}
+
+/// Background images for page sections (singleton, id = "default").
+model Backgrounds {
+  id String @id @default("default")
+
+  homeContent   MediaAsset? @relation("BgHomeContent", fields: [homeContentId], references: [id], onDelete: SetNull)
+  homeContentId String?     @unique
+  homeValues    MediaAsset? @relation("BgHomeValues", fields: [homeValuesId], references: [id], onDelete: SetNull)
+  homeValuesId  String?     @unique
+  homeMenu      MediaAsset? @relation("BgHomeMenu", fields: [homeMenuId], references: [id], onDelete: SetNull)
+  homeMenuId    String?     @unique
+  about         MediaAsset? @relation("BgAbout", fields: [aboutId], references: [id], onDelete: SetNull)
+  aboutId       String?     @unique
+  legal         MediaAsset? @relation("BgLegal", fields: [legalId], references: [id], onDelete: SetNull)
+  legalId       String?     @unique
+  homeReserve   MediaAsset? @relation("BgHomeReserve", fields: [homeReserveId], references: [id], onDelete: SetNull)
+  homeReserveId String?     @unique
+
+  updatedAt DateTime @updatedAt
+
+  @@map("backgrounds")
+}
+
+model HomepageSection {
+  id            String        @id @default(cuid())
+  type          SectionType   @default(IMAGE_TEXT)
+  title         String        @default("")
+  subtitle      String        @default("")
+  bodyHtml      String        @default("") // sanitized HTML
+  image         MediaAsset?   @relation("SectionImage", fields: [imageId], references: [id], onDelete: SetNull)
+  imageId       String?
+  mobileImage   MediaAsset?   @relation("SectionMobileImage", fields: [mobileImageId], references: [id], onDelete: SetNull)
+  mobileImageId String?
+  video         MediaAsset?   @relation("SectionVideo", fields: [videoId], references: [id], onDelete: SetNull)
+  videoId       String?
+  ctaLabel      String?
+  ctaType       CtaType?
+  ctaHref       String?
+  ctaTarget     LinkTarget    @default(SELF)
+  ctaEnabled    Boolean       @default(false)
+  alignment     Alignment     @default(IMAGE_RIGHT)
+  animation     AnimationType @default(FADE_UP)
+  order         Int           @default(0)
+  isActive      Boolean       @default(true)
+  status        ContentStatus @default(DRAFT)
+  publishedAt   DateTime?
+  i18n          Json?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  @@index([status, isActive, order])
+  @@map("homepage_sections")
+}
+
+model HomepageValue {
+  id          String  @id @default(cuid())
+  title       String
+  description String  @default("")
+  order       Int     @default(0)
+  isActive    Boolean @default(true)
+  i18n        Json?
+
+  @@index([isActive, order])
+  @@map("homepage_values")
+}
+
+// ─────────────────────────────────────────────────────────────
+// About page
+// ─────────────────────────────────────────────────────────────
+
+model AboutPage {
+  id        String   @id @default("default")
+  title     String   @default("Hakkımızda")
+  subtitle  String   @default("")
+  introHtml String   @default("")
+  i18n      Json?
+  updatedAt DateTime @updatedAt
+
+  sections AboutSection[]
+
+  @@map("about_page")
+}
+
+model AboutSection {
+  id            String      @id @default(cuid())
+  page          AboutPage   @relation(fields: [pageId], references: [id], onDelete: Cascade)
+  pageId        String      @default("default")
+  title         String      @default("")
+  bodyHtml      String      @default("")
+  image         MediaAsset? @relation("AboutSectionImage", fields: [imageId], references: [id], onDelete: SetNull)
+  imageId       String?
+  mobileImage   MediaAsset? @relation("AboutSectionMobileImage", fields: [mobileImageId], references: [id], onDelete: SetNull)
+  mobileImageId String?
+  alignment     Alignment   @default(IMAGE_RIGHT)
+  order         Int         @default(0)
+  isActive      Boolean     @default(true)
+  i18n          Json?
+
+  @@index([pageId, order])
+  @@map("about_sections")
+}
+
+// ─────────────────────────────────────────────────────────────
+// Reservation page (contact data itself lives in SiteSettings)
+// ─────────────────────────────────────────────────────────────
+
+model ReservationSettings {
+  id                  String      @id @default("default")
+  title               String      @default("Masanızı Ayırın")
+  descriptionHtml     String      @default("")
+  showMobileStickyCta Boolean     @default(true)
+  i18n                Json?
+  background          MediaAsset? @relation(fields: [backgroundId], references: [id], onDelete: SetNull)
+  backgroundId        String?     @unique
+  updatedAt           DateTime    @updatedAt
+
+  @@map("reservation_settings")
+}
+
+// ─────────────────────────────────────────────────────────────
+// Legal pages
+// ─────────────────────────────────────────────────────────────
+
+model LegalPage {
+  id            String        @id @default(cuid())
+  slug          String        @unique // kvkk | kgkk | aydinlatma-metni | gizlilik-politikasi | cerez-politikasi
+  title         String
+  subtitle      String        @default("")
+  bodyHtml      String        @default("") // sanitized HTML
+  status        ContentStatus @default(DRAFT)
+  effectiveDate DateTime?
+  publishedAt   DateTime?
+  i18n          Json?
+  updatedAt     DateTime      @updatedAt
+
+  @@map("legal_pages")
+}
+
